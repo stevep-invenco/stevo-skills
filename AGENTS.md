@@ -6,8 +6,9 @@ every agent through Vercel's `skills` CLI (pinned as a pnpm devDependency).
 
 ## How publishing works
 
-`pnpm upskill` copies each skill into the canonical store `~/.agents/skills/`
-(Codex and other agents read it natively) and symlinks it into
+`pnpm upskill` skips skills marked `metadata.internal: true` by default.
+It copies the other skills into the canonical store `~/.agents/skills/`
+(Codex and other agents read it natively) and symlinks them into
 `~/.claude/skills/` for Claude Code.
 
 `pnpm downskill <name>...` reverses that for the named skills. It refuses any
@@ -23,4 +24,4 @@ name without a `skills/<name>/SKILL.md` in this repo and never touches source.
    (benchmarks, grading runs) and is never installed anywhere.
 4. Frontmatter must be strict YAML: quote or block-scalar any `description`
    containing `: `. A SKILL.md that fails to parse is skipped at publish with
-   only a warning, so check the publish output names every skill.
+   only a warning, so check the publish output names every non-internal skill.
