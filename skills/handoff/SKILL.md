@@ -1,5 +1,7 @@
 ---
 name: handoff
+metadata:
+  internal: true
 description: "Dump current session state to a HANDOFF.md a fresh session can resume from. Auto-excludes the file from git via .git/info/exclude (never commits the workflow into the project's .gitignore). Use when the session has grown too large or you need to /clear without losing task progress."
 argument-hint: [optional-path]
 ---

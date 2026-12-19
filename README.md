@@ -18,7 +18,7 @@ stevo-skills/
 
 ```sh
 nvm use && pnpm install   # first time
-pnpm upskill              # publish/republish everything
+pnpm upskill              # publish all skills except internal ones
 ```
 
 `upskill` installs canonical copies into `~/.agents/skills/` (read natively by
@@ -38,8 +38,11 @@ pnpm downskill <name> [<name>...]      # uninstall from every agent
 
 `downskill` only accepts names that have a `skills/<name>/SKILL.md` here, so it
 can never remove a company skill from the shared store. It leaves the source in
-place. To retire a skill for good, also delete its directory, otherwise the
-next `upskill` reinstalls it.
+place. By default, the next `upskill` reinstalls it.
+
+To keep a skill in Git but skip it during `upskill`, set `metadata.internal`
+to `true` in its frontmatter, as in [handoff](skills/handoff/SKILL.md).
+Run `pnpm downskill handoff` once to remove an existing installation.
 
 ## Sanity check
 
@@ -47,5 +50,6 @@ next `upskill` reinstalls it.
 pnpm exec skills add . --list
 ```
 
-Lists every skill the CLI can see. If one is missing, its frontmatter is
-probably not strict YAML (unquoted `: ` in the description is the usual cause).
+Lists skills included by default. To include internal skills in the list, run
+`INSTALL_INTERNAL_SKILLS=1 pnpm exec skills add . --list`. If a skill is still
+missing, check its YAML frontmatter for an unquoted `: ` in the description.
